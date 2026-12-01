@@ -4,261 +4,147 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Kieran Gannon studies cybersecurity at Mount St. Mary’s University. Explore Cowrie IOC Feeds, a public source of daily honeypot indicators.">
-  <meta name="theme-color" content="#10120f">
+  <meta name="color-scheme" content="light dark">
   <title>Kieran Gannon | Cybersecurity</title>
   <link rel="canonical" href="https://kierangannon.net/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: dark;
-      --background: #10120f;
-      --surface: #171a14;
-      --surface-raised: #1c2018;
-      --line: #343b2e;
-      --text: #e7e8dc;
-      --muted: #adb3a3;
-      --amber: #f2b75c;
-      --green: #b1d590;
-      --frame: 66rem;
-      --gutter: clamp(1rem, 4vw, 2.5rem);
-      font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+      --background: #fafaf8;
+      --text: #202321;
+      --muted: #515953;
+      --rule: #dddeda;
+      --accent: #245a72;
+      font-family: system-ui, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #181b19;
+        --text: #edf0ea;
+        --muted: #b4bdb5;
+        --rule: #3b433d;
+        --accent: #96ccdf;
+      }
     }
 
     *, *::before, *::after { box-sizing: border-box; }
 
     body {
-      margin: 0;
+      width: min(calc(100% - 2.5rem), 39rem);
+      margin: 0 auto;
       background: var(--background);
       color: var(--text);
+      font-size: 1rem;
       line-height: 1.65;
     }
 
-    h1, h2, p { margin: 0; }
-
-    a { color: var(--green); text-underline-offset: 0.24em; }
-    a:hover { color: var(--amber); }
-    :focus-visible { outline: 2px solid var(--amber); outline-offset: 5px; }
-    section, footer { scroll-margin-top: 1.5rem; }
-
-    .frame {
-      width: min(calc(100% - var(--gutter) * 2), var(--frame));
-      margin-inline: auto;
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
     }
+
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
     .skip-link {
-      position: fixed;
-      z-index: 1;
-      top: 0.75rem;
-      left: 0.75rem;
-      padding: 0.4rem 0.75rem;
+      position: absolute;
+      top: 0.5rem;
+      left: 0.5rem;
+      padding: 0.5rem 0.75rem;
       background: var(--background);
-      transform: translateY(-200%);
+      transform: translateY(-150%);
     }
 
-    .skip-link:focus { transform: translateY(0); }
+    .skip-link:focus { transform: none; }
 
-    .site-header { border-bottom: 1px solid var(--line); }
-
-    .header-inner {
+    nav, .project-links {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      column-gap: 1rem;
-      padding-block: 0.65rem;
+      gap: 0 1.25rem;
+      font-size: 0.9375rem;
     }
 
-    .brand, .site-nav a {
-      display: inline-flex;
-      min-height: 2.75rem;
-      align-items: center;
+    nav {
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    nav a {
+      color: var(--muted);
       text-decoration: none;
     }
 
-    .brand {
-      gap: 0.65rem;
-      color: var(--text);
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
+    nav a:hover { text-decoration: underline; }
 
-    .brand-mark {
-      display: grid;
-      width: 2rem;
-      height: 2rem;
-      place-items: center;
-      background: var(--surface-raised);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      color: var(--amber);
-    }
-
-    .site-nav { display: flex; flex-wrap: wrap; gap: 0 clamp(0.75rem, 2.5vw, 1.5rem); }
-    .site-nav a { color: var(--muted); font-size: 0.875rem; }
-    .site-nav a:hover { color: var(--amber); }
-
-    main { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(2.5rem, 6vw, 4.5rem); }
-
-    .terminal {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--surface);
-    }
-
-    .terminal-bar {
-      display: flex;
+    nav a, .project-links a {
+      display: inline-flex;
       align-items: center;
-      gap: 0.65rem;
-      padding: 0.65rem clamp(1rem, 4vw, 2.25rem);
-      border-bottom: 1px solid var(--line);
-      border-radius: 7px 7px 0 0;
-      background: var(--surface-raised);
-      color: var(--muted);
-      font-size: 0.8rem;
+      min-height: 2.75rem;
     }
 
-    .terminal-light {
-      width: 0.5rem;
-      height: 0.5rem;
-      border-radius: 50%;
-      background: var(--green);
-    }
+    section, footer { scroll-margin-top: 1.5rem; }
 
-    .hero-content {
-      display: grid;
-      grid-template-columns: 1fr minmax(0, 0.8fr);
-      align-items: end;
-      gap: clamp(1.5rem, 5vw, 4rem);
-      padding: clamp(1.5rem, 5vw, 3.75rem) clamp(1rem, 4vw, 2.25rem);
-    }
+    .intro { padding-block: clamp(3rem, 9vw, 5.5rem); }
 
-    .prompt { margin-bottom: 1.25rem; color: var(--green); font-size: 0.9rem; }
+    h1, h2, p { margin: 0; }
 
     h1 {
-      color: var(--amber);
-      font-family: 'Press Start 2P', ui-monospace, Consolas, monospace;
-      font-size: clamp(1.45rem, 5vw, 3.4rem);
-      font-weight: 400;
-      line-height: 1.48;
-      text-transform: uppercase;
+      margin-bottom: 1rem;
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 650;
+      letter-spacing: -0.045em;
+      line-height: 1.1;
     }
 
-    h1 span { display: block; }
+    .intro p { max-width: 48ch; font-size: 1.0625rem; }
 
-    .intro { max-width: 38ch; color: var(--text); }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      min-height: 2.75rem;
-      padding: 0.4rem 0.85rem;
-      border: 1px solid var(--amber);
-      border-radius: 4px;
-      background: var(--amber);
-      color: var(--background);
-      text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 700;
+    .project, footer {
+      padding-block: 1.75rem;
+      border-top: 1px solid var(--rule);
     }
-
-    .button:hover { background: var(--surface); color: var(--amber); }
 
     h2 {
       margin-bottom: 0.5rem;
-      font-size: clamp(1.25rem, 3vw, 1.65rem);
+      font-size: 1.125rem;
+      font-weight: 650;
       line-height: 1.35;
     }
 
-    .project {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: end;
-      gap: 0.75rem clamp(1rem, 4vw, 2.25rem);
-      margin-top: clamp(1rem, 3vw, 2rem);
-      padding: clamp(1rem, 4vw, 2.25rem);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: var(--surface);
-    }
-
-    .project-type { margin-bottom: 0.5rem; color: var(--green); font-size: 0.8rem; }
-    .project-description { max-width: 64ch; color: var(--muted); font-size: 0.95rem; }
-
-    .project-links {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0 1rem;
-      font-size: 0.875rem;
-    }
-
-    .project-links a, .footer-link { display: inline-flex; align-items: center; min-height: 2.75rem; }
-
-    .site-footer { border-top: 1px solid var(--line); }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.25rem 1rem;
-      padding-block: 1rem;
-    }
-
-    .footer-inner h2 { margin: 0; font-size: 1rem; }
-    .footer-link { overflow-wrap: anywhere; font-size: 0.875rem; }
-
-    @media (max-width: 42rem) {
-      .hero-content, .project { grid-template-columns: 1fr; }
-    }
+    .intro p, .project p { color: var(--muted); }
+    .project-links { margin-top: 0.25rem; }
+    footer { padding-bottom: 3rem; }
   </style>
 </head>
-<body id="top">
+<body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="site-header">
-    <div class="frame header-inner">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">&gt;_</span> kierangannon.net</a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="#about">/about</a>
-        <a href="#projects">/projects</a>
-        <a href="#contact">/contact</a>
-      </nav>
-    </div>
+  <header>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
-  <main class="frame" id="main-content" tabindex="-1">
-    <section class="terminal" id="about" aria-labelledby="name">
-      <div class="terminal-bar" aria-hidden="true"><span class="terminal-light"></span> kieran@kierangannon</div>
-      <div class="hero-content">
-        <div>
-          <p class="prompt" aria-hidden="true">~ $ whoami</p>
-          <h1 id="name"><span>Kieran</span> <span>Gannon</span></h1>
-        </div>
-        <p class="intro">I study cybersecurity at Mount St. Mary’s University. My interests include AI security, risk management, and secure system design.</p>
-      </div>
+  <main id="main-content" tabindex="-1">
+    <section class="intro" id="about" aria-labelledby="name">
+      <h1 id="name">Kieran Gannon</h1>
+      <p>I study cybersecurity at Mount St. Mary’s University. My interests include AI security, risk management, and secure system design.</p>
     </section>
 
     <section class="project" id="projects" aria-labelledby="project-heading">
-      <div>
-        <p class="project-type">Threat intelligence</p>
-        <h2 id="project-heading">Cowrie IOC Feeds</h2>
-        <p class="project-description">Daily indicators of compromise from an SSH honeypot and Ollama and Docker decoys, including observed file hashes and SSH client fingerprints.</p>
-      </div>
+      <h2 id="project-heading">Cowrie IOC Feeds</h2>
+      <p>Daily indicators of compromise from an SSH honeypot and Ollama and Docker decoys, including observed file hashes and SSH client fingerprints.</p>
       <div class="project-links">
-        <a class="button" href="https://kieran-gannon.github.io/cowrie-ioc-feeds/">Browse live feeds <span aria-hidden="true">↗</span></a>
+        <a href="https://kieran-gannon.github.io/cowrie-ioc-feeds/">Browse live feeds</a>
         <a href="https://github.com/kieran-gannon/cowrie-ioc-feeds">View source</a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer" id="contact">
-    <div class="frame footer-inner">
-      <h2>Contact</h2>
-      <a class="footer-link" href="https://github.com/kieran-gannon">github.com/kieran-gannon</a>
-    </div>
+  <footer id="contact">
+    <h2>Contact</h2>
+    <a href="https://github.com/kieran-gannon">github.com/kieran-gannon</a>
   </footer>
 </body>
 </html>
