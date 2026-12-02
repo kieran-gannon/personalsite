@@ -135,8 +135,8 @@
 
     <section class="project" id="projects" aria-labelledby="project-heading">
       <h2 id="project-heading">Cowrie IOC Feeds</h2>
-      <p>I built a Cowrie Hybrid SSH honeypot that handles supported commands in an emulated shell and uses a bounded LLM fallback to simulate responses for some unsupported commands. Ollama and Docker API decoys record attempts to interact with inference and container services.</p>
-      <p>The SSH sensor presents itself as a Debian staging server with an NVIDIA GPU. Its virtual filesystem and shell support that persona, so I can observe how intruders look for GPUs and running workloads, and whether they try to deploy cryptocurrency miners.</p>
+      <p>I run two honeypot sensors, one in Singapore and one in New York. Both use Cowrie to emulate an SSH shell and run Docker API decoys to record attempts to interact with container services. Singapore also runs an Ollama API decoy and uses a bounded LLM fallback for some unsupported SSH commands.</p>
+      <p>Singapore presents a Debian staging server with an NVIDIA Tesla T4, which helps me observe GPU reconnaissance and attempts to deploy cryptocurrency miners. New York presents a general-purpose Debian build server. SSH observations from both regions contribute to the same public feeds.</p>
       <p>An automated, rule-based pipeline publishes indicators for the previous UTC day in <code>.txt</code>, <code>.json</code>, and <code>.csv</code> formats. The feeds include IP blocklists, SSH client fingerprints, and SHA-256 hashes of captured files. A separate SHA-256 manifest lets you verify the feed files.</p>
       <div class="project-links">
         <a href="https://kieran-gannon.github.io/cowrie-ioc-feeds/">Browse live feeds</a>
