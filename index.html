@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Kieran Gannon studies cybersecurity at Mount St. Mary’s University. Explore Cowrie IOC Feeds, a public source of daily honeypot indicators.">
+  <meta name="description" content="Kieran Gannon studies cybersecurity at Mount St. Mary’s University. Explore Honeypot IOC Feeds, a public source of daily honeypot indicators.">
   <meta name="color-scheme" content="light dark">
   <title>Kieran Gannon | Cybersecurity</title>
   <link rel="canonical" href="https://kierangannon.net/">
@@ -134,7 +134,7 @@
     </section>
 
     <section class="project" id="projects" aria-labelledby="project-heading">
-      <h2 id="project-heading">Cowrie IOC Feeds</h2>
+      <h2 id="project-heading">Honeypot IOC Feeds</h2>
       <p>I run two honeypot sensors, one in Singapore and one in New York. Both use Cowrie to emulate an SSH shell. Singapore runs Docker and Ollama API decoys and uses a bounded LLM fallback for some unsupported SSH commands.</p>
       <p>Singapore presents a Debian staging server with an NVIDIA Tesla T4, which helps me observe GPU reconnaissance and attempts to deploy cryptocurrency miners. New York emulates an OpenWrt 23.05.5 edge router with BusyBox, Cowrie SSH and Telnet, and a Galah LuCI web decoy to observe router reconnaissance and IoT malware delivery. SSH observations from both regions contribute to the same public feeds.</p>
       <p>An automated, rule-based pipeline publishes indicators for the previous UTC day in <code>.txt</code>, <code>.json</code>, and <code>.csv</code> formats. The feeds include IP blocklists, SSH client fingerprints, and SHA-256 hashes of captured files. A separate SHA-256 manifest lets you verify the feed files.</p>
