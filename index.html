@@ -143,7 +143,7 @@
     <section class="project" id="projects" aria-labelledby="project-heading">
       <h2 id="project-heading">Honeypot IOC Feeds</h2>
       <p>I run two honeypot sensors, one in Singapore and one in New York. Both use Cowrie to emulate an SSH shell. Singapore emulates an Ubuntu AI inference node with an NVIDIA A100 80 GB. Its Docker, Redis, Ollama, OpenAI-compatible, and Ray Dashboard decoys help me observe GPU reconnaissance, attempts to abuse inference endpoints, and malicious job submissions.</p>
-      <p>Singapore’s simulated catalog advertises Qwen4, Qwen3.8, Gemma 4, and Kimi K3.1 Pro via an Ollama Cloud tag. New York emulates an OpenWrt 23.05.5 edge router with BusyBox, Cowrie SSH and Telnet, and a Galah LuCI web decoy to observe router reconnaissance and IoT malware delivery. SSH observations from both regions contribute to the same public feeds.</p>
+      <p>Singapore’s simulated catalog advertises Qwen4, Qwen3.8, Gemma 4, and Kimi K3.1 Pro via an Ollama Cloud tag. New York emulates a self-hosted Ubuntu AI development workstation with an NVIDIA RTX 4090. Its OpenClaw gateway and Open WebUI decoys record attempts to abuse agent tools and web interfaces. SSH observations from both regions contribute to the same public feeds.</p>
       <p>An automated, rule-based pipeline publishes indicators for the previous UTC day in <code>.txt</code>, <code>.json</code>, and <code>.csv</code> formats. The feeds include IP blocklists, SSH client fingerprints, and SHA-256 hashes of captured files. A separate SHA-256 manifest lets you verify the feed files.</p>
       <div class="project-links">
         <a href="https://feeds.kierangannon.net/">Browse live feeds</a>
